@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-8621-usa-ama
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.amamedicalpracticerulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-8621-usa-ama")
+  (:iri-base "https://itonami.cloud/ns/ama-medical-practice-rule-catalog#")
+
+  (class :ama-medical-practice-rule-catalog/RuleStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/statementCode :ama-medical-practice-rule-catalog/title :ama-medical-practice-rule-catalog/bodyText :ama-medical-practice-rule-catalog/effectiveDate :ama-medical-practice-rule-catalog/revisionCount :ama-medical-practice-rule-catalog/isActive])
+    (:invariant "Every RuleStatement must be scoped to exactly one IsicTaxonomyNode and must reference a parent PolicyStatement.")
+    (:meaning "S-form fact schema for rule statements within the ISIC 8621 taxonomy scope"))
+
+  (class :ama-medical-practice-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/obligationCode :ama-medical-practice-rule-catalog/description :ama-medical-practice-rule-catalog/severity :ama-medical-practice-rule-catalog/deadlineDays :ama-medical-practice-rule-catalog/isFulfilled])
+    (:invariant "A ComplianceObligation cannot exist without at least one originating RuleStatement; fulfillment requires a verified AuditLedgerEntry.")
+    (:meaning "S-form fact schema for compliance obligations derived from rule statements"))
+
+  (class :ama-medical-practice-rule-catalog/MemberEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/memberNumber :ama-medical-practice-rule-catalog/legalName :ama-medical-practice-rule-catalog/jurisdictionCode :ama-medical-practice-rule-catalog/membershipSince :ama-medical-practice-rule-catalog/annualDues :ama-medical-practice-rule-catalog/isGoodStanding])
+    (:invariant "A MemberEntity must hold a valid jurisdictionCode and cannot be in good standing while any mandatory ComplianceObligation remains unfulfille")
+    (:meaning "S-form fact schema for AMA member entities subject to the rule catalog"))
+
+  (class :ama-medical-practice-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/eventTimestamp :ama-medical-practice-rule-catalog/actorId :ama-medical-practice-rule-catalog/actionType :ama-medical-practice-rule-catalog/payloadHash :ama-medical-practice-rule-catalog/isVerified])
+    (:invariant "AuditLedgerEntry records are immutable once written; payloadHash must match the canonical serialisation of the event payload.")
+    (:meaning "S-form fact schema for the append-only audit ledger"))
+
+  (class :ama-medical-practice-rule-catalog/IsicTaxonomyNode
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/isicCode :ama-medical-practice-rule-catalog/label :ama-medical-practice-rule-catalog/parentCode :ama-medical-practice-rule-catalog/depth :ama-medical-practice-rule-catalog/isActive])
+    (:invariant "Each IsicTaxonomyNode must reference a valid parentCode; the root node (ISIC 8621) must always exist and be active.")
+    (:meaning "S-form fact schema for the ISIC industry classification tree"))
+
+  (class :ama-medical-practice-rule-catalog/PolicyStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:ama-medical-practice-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :ama-medical-practice-rule-catalog/entityId)
+    (:required [:ama-medical-practice-rule-catalog/entityId :ama-medical-practice-rule-catalog/policyCode :ama-medical-practice-rule-catalog/title :ama-medical-practice-rule-catalog/adoptedDate :ama-medical-practice-rule-catalog/scopeDescription :ama-medical-practice-rule-catalog/reviewIntervalMonths])
+    (:invariant "A PolicyStatement must have a reviewIntervalMonths > 0 and cannot be adopted without a corresponding AuditLedgerEntry.")
+    (:meaning "S-form fact schema for governing-board policy directives"))
+
+  (relation :ama-medical-practice-rule-catalog/ruleStatementBelongsToPolicy
+    (:from :ama-medical-practice-rule-catalog/RuleStatement)
+    (:to :ama-medical-practice-rule-catalog/PolicyStatement)
+    (:foreign-key :ama-medical-practice-rule-catalog/entityId))
+
+  (relation :ama-medical-practice-rule-catalog/complianceObligationDerivesFromRule
+    (:from :ama-medical-practice-rule-catalog/ComplianceObligation)
+    (:to :ama-medical-practice-rule-catalog/RuleStatement)
+    (:foreign-key :ama-medical-practice-rule-catalog/entityId))
+
+  (relation :ama-medical-practice-rule-catalog/memberEntitySubjectToObligation
+    (:from :ama-medical-practice-rule-catalog/MemberEntity)
+    (:to :ama-medical-practice-rule-catalog/ComplianceObligation)
+    (:foreign-key :ama-medical-practice-rule-catalog/entityId))
+
+  (relation :ama-medical-practice-rule-catalog/auditEntryRecordsAction
+    (:from :ama-medical-practice-rule-catalog/AuditLedgerEntry)
+    (:to :ama-medical-practice-rule-catalog/RuleStatement)
+    (:foreign-key :ama-medical-practice-rule-catalog/entityId))
+
+  (relation :ama-medical-practice-rule-catalog/ruleStatementScopedByTaxonomy
+    (:from :ama-medical-practice-rule-catalog/RuleStatement)
+    (:to :ama-medical-practice-rule-catalog/IsicTaxonomyNode)
+    (:foreign-key :ama-medical-practice-rule-catalog/entityId))
+
+  (action :ama-medical-practice-rule-catalog/promulgate-rule-statement
+    (:target :ama-medical-practice-rule-catalog/RuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new rule statement into the catalog, assigns a statement code, and creates an audit ledger entry."))
+
+  (action :ama-medical-practice-rule-catalog/fulfill-compliance-obligation
+    (:target :ama-medical-practice-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as fulfilled for a member entity and records the event in the audit ledger."))
+
+  (action :ama-medical-practice-rule-catalog/register-member-entity
+    (:target :ama-medical-practice-rule-catalog/MemberEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member entity in the AMA catalog and assigns a member number."))
+
+  (action :ama-medical-practice-rule-catalog/revise-rule-statement
+    (:target :ama-medical-practice-rule-catalog/RuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new revision of an existing rule statement, incrementing the revision count and logging the change."))
+
+  (action :ama-medical-practice-rule-catalog/verify-audit-entry
+    (:target :ama-medical-practice-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cryptographically verifies the integrity of an audit ledger entry and marks it as verified."))
+
+)
