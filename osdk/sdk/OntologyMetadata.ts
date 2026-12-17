@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/ama-medical-practice-rule-catalog-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/assoc-8621-usa-ama-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-86-v1';
 /**

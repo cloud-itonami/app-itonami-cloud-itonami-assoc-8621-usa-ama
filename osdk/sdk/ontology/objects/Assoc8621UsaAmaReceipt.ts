@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RuleStatement } from './RuleStatement.js';
+import type { Assoc8621UsaAmaSchemeEntry } from './Assoc8621UsaAmaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PolicyStatement {
+export namespace Assoc8621UsaAmaReceipt {
   export type PropertyKeys =
-    | 'adoptedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'policyCode'
-    | 'reviewIntervalMonths'
-    | 'scopeDescription'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly policyStatement: $SingleLinkAccessor<RuleStatement>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc8621UsaAmaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdoptedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adoptedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace PolicyStatement {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace PolicyStatement {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewIntervalMonths'
+     *   display name: 'ReceiptId'
      */
-    readonly reviewIntervalMonths: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RootCid'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace PolicyStatement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PolicyStatement, PolicyStatement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc8621UsaAmaReceipt, Assoc8621UsaAmaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyStatement.Props = keyof PolicyStatement.Props,
-  > = $Osdk.Instance<PolicyStatement, OPTIONS, K>;
+    K extends keyof Assoc8621UsaAmaReceipt.Props = keyof Assoc8621UsaAmaReceipt.Props,
+  > = $Osdk.Instance<Assoc8621UsaAmaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyStatement.Props = keyof PolicyStatement.Props,
+    K extends keyof Assoc8621UsaAmaReceipt.Props = keyof Assoc8621UsaAmaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PolicyStatement extends $ObjectTypeDefinition {
+export interface Assoc8621UsaAmaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PolicyStatement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc8621UsaAmaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PolicyStatement.ObjectSet;
-    props: PolicyStatement.Props;
-    linksType: PolicyStatement.Links;
-    strictProps: PolicyStatement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PolicyStatement';
-    description: 'A high-level policy directive issued by the AMA governing board that frames or constrains the rule statements beneath it.';
-    displayName: 'Policy Statement';
+    objectSet: Assoc8621UsaAmaReceipt.ObjectSet;
+    props: Assoc8621UsaAmaReceipt.Props;
+    linksType: Assoc8621UsaAmaReceipt.Links;
+    strictProps: Assoc8621UsaAmaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc8621UsaAmaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-8621-USA-AMA.';
+    displayName: 'ASSOC-8621-USA-AMA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface PolicyStatement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      policyStatement: $ObjectMetadata.Link<RuleStatement, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc8621UsaAmaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdoptedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      adoptedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface PolicyStatement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface PolicyStatement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyCode'
+       *   display name: 'OntologyVerificationState'
        */
-      policyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewIntervalMonths'
+       *   display name: 'ReceiptId'
        */
-      reviewIntervalMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RootCid'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface PolicyStatement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PolicyStatement';
+    rid: 'ri.Assoc8621UsaAmaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PolicyStatement = {
+export const Assoc8621UsaAmaReceipt = {
   type: 'object',
-  apiName: 'PolicyStatement',
+  apiName: 'Assoc8621UsaAmaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PolicyStatement',
+    rid: 'ri.Assoc8621UsaAmaReceipt',
   },
-} satisfies PolicyStatement & { internalDoNotUseMetadata: { rid: string } } as PolicyStatement;
+} satisfies Assoc8621UsaAmaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc8621UsaAmaReceipt;
